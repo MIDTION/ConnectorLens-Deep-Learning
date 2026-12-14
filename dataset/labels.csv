@@ -1,0 +1,76 @@
+image,cable_id,split,connector,flat_oval,vertical_symmetry,hollow_tip,exposed_contacts,tapered_shell,rectangular_shell
+images/usb-c-project-kei.jpg,usb-c-project-kei,train,USB-C,1,1,1,0,0,0
+images/lightning-wikideas1.webp,lightning-wikideas1,train,Lightning,,,0,1,,
+images/micro-usb-masamic.jpg,micro-usb-masamic,train,Micro-USB (Micro-B),0,0,1,0,1,0
+images/usb-a-emil.jpg,usb-a-emil,train,USB-A,0,,1,0,0,1
+images/usb-c-viinamaki.jpg,usb-c-viinamaki,test,USB-C,1,1,1,0,0,0
+images/lightning-ryse93.jpg,lightning-ryse93,test,Lightning,,,0,1,,
+images/micro-usb-mexxin.jpg,micro-usb-mexxin,test,Micro-USB (Micro-B),0,0,1,0,1,0
+images/usb-a-frank.jpg,usb-a-frank,test,USB-A,0,,,0,0,1
+commons-candidates/02-black-charging-series.jpg,commons-black-charging-series,validation,USB-C,1,1,1,0,0,0
+commons-candidates/03-black-charging-series.jpg,commons-black-charging-series,validation,USB-C,1,,,0,0,0
+reviewed-crops/06-type-c-own-work-crop.jpg,commons-type-c-own-work,train,USB-C,1,1,1,0,0,0
+commons-candidates/07-type-c-hibiskus.jpg,commons-type-c-hibiskus,test,USB-C,1,1,1,0,0,0
+commons-candidates/08-type-c-hibiskus.jpg,commons-type-c-hibiskus,test,USB-C,1,1,1,0,0,0
+commons-candidates/09-focus-stack.jpg,commons-focus-stack,train,USB-C,1,1,1,0,0,0
+reviewed-crops/10-usb4-100w-crop.jpg,commons-usb4-100w,train,USB-C,1,1,1,0,0,0
+commons-candidates/11-usb-type-c-cc0.jpg,commons-usb-type-c-cc0,train,USB-C,,,,0,,
+reviewed-crops/12-connector-and-receptacle-crop.jpg,commons-connector-and-receptacle,train,USB-C,1,1,1,0,0,0
+commons-candidates/13-usb-c-type-c.jpg,commons-usb-c-type-c,test,USB-C,1,1,1,0,0,0
+commons-candidates/16-apple-fastily-2017.jpg,commons-apple-fastily-2017,train,Lightning,0,,0,1,0,0
+commons-candidates/17-apple-fastily-2017.jpg,commons-apple-fastily-2017,train,Lightning,0,1,0,1,0,0
+commons-candidates/18-apple-lightning-end.jpg,commons-brett-cable-48727,train,Lightning,0,1,0,1,0,0
+commons-candidates/20-daiso-05m.jpg,commons-daiso-05m,train,Lightning,0,1,0,1,0,0
+commons-candidates/21-daiso-05m.jpg,commons-daiso-05m,train,Lightning,0,1,0,1,0,0
+commons-candidates/22-lightning-connecter.jpg,commons-lightning-connecter,train,Lightning,0,1,0,1,0,0
+commons-candidates/23-lightning-flickr-4991238.jpg,commons-brett-cable-49912,train,Lightning,0,1,0,1,0,0
+commons-candidates/24-lightning-connector-flickr.jpg,commons-lightning-connector-flickr,test,Lightning,0,1,0,1,0,0
+commons-candidates/25-pink-lightning.jpg,commons-pink-lightning,test,Lightning,0,1,0,1,0,0
+commons-candidates/26-micro-tbolioli.jpg,commons-micro-tbolioli,train,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-candidates/27-micro-tbolioli.jpg,commons-micro-tbolioli,train,Micro-USB (Micro-B),,,,0,,
+reviewed-crops/28-tolino-easy2connect-crop.jpg,commons-tolino-easy2connect,train,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-candidates/31-nokia-5130.jpg,commons-nokia-5130,test,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-candidates/32-micro-ukrainian-series.jpg,commons-micro-ukrainian-series,test,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-candidates/33-micro-ukrainian-series.jpg,commons-micro-ukrainian-series,test,Micro-USB (Micro-B),,,1,0,,
+commons-candidates/34-type-a-connector.jpg,commons-type-a-connector,train,USB-A,0,,1,0,0,1
+commons-candidates/35-usb-a-flickr-4991238.jpg,commons-brett-cable-49912,train,USB-A,0,,1,0,0,1
+commons-candidates/36-usb-cable-end-flickr.jpg,commons-brett-cable-48727,train,USB-A,0,,1,0,0,1
+commons-candidates/37-usb-a-d-kuru.jpg,commons-usb-a-d-kuru,test,USB-A,0,,1,0,0,1
+commons-candidates/38-usb-a-d-kuru.jpg,commons-usb-a-d-kuru,test,USB-A,0,,1,0,0,1
+commons-candidates/39-usb-male-aka.jpg,commons-usb-male-aka,test,USB-A,0,,1,0,0,1
+commons-candidates/42-standard-type-a-plug.png,commons-standard-type-a-plug,train,USB-A,0,,,0,0,1
+commons-second-round/01-c.jpg,commons-round2-2,train,USB-C,1,1,1,0,0,0
+commons-second-round/02-c.jpg,commons-round2-3,train,USB-C,1,,1,0,0,0
+commons-second-round/03-a.jpg,commons-round2-6,train,USB-A,0,,,0,0,1
+commons-second-round/04-c.jpg,commons-round2-7,train,USB-C,1,1,1,0,0,0
+commons-second-round/05-a.jpg,commons-round2-7,train,USB-A,0,,1,0,0,1
+commons-second-round/06-c.jpg,commons-round2-9,validation,USB-C,1,1,1,0,0,0
+commons-second-round/07-c.jpg,commons-round2-11,train,USB-C,1,1,1,0,0,0
+commons-second-round/08-c.jpg,commons-round2-13,train,USB-C,1,,,0,0,0
+commons-second-round/09-a.jpg,commons-round2-13,train,USB-A,0,,,0,0,1
+commons-second-round/10-c.jpg,commons-round2-18,train,USB-C,1,1,1,0,0,0
+commons-second-round/11-c.jpg,commons-round2-18,train,USB-C,1,1,1,0,0,0
+commons-second-round/12-l.jpg,commons-round2-21,validation,Lightning,0,,0,1,0,0
+commons-second-round/13-l.jpg,commons-round2-22,train,Lightning,0,1,0,1,0,0
+commons-second-round/14-l.jpg,commons-round2-23,train,Lightning,0,,0,1,0,0
+commons-second-round/15-l.jpg,commons-round2-24,train,Lightning,0,,0,1,0,0
+commons-second-round/16-l.jpg,commons-round2-30,train,Lightning,0,1,0,1,0,0
+commons-second-round/17-m.jpg,commons-round2-30,train,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-second-round/18-l.jpg,commons-round2-31,train,Lightning,0,1,0,1,0,0
+commons-second-round/19-l.jpg,commons-round2-35,validation,Lightning,0,,0,1,0,0
+commons-second-round/20-m.jpg,commons-round2-41,validation,Micro-USB (Micro-B),0,,,0,,
+commons-second-round/21-m.jpg,commons-round2-43,validation,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-second-round/22-m.jpg,commons-round2-46,train,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-second-round/23-a.jpg,commons-round2-46,train,USB-A,0,,1,0,0,1
+commons-second-round/24-m.jpg,commons-round2-51,train,Micro-USB (Micro-B),0,0,1,0,1,0
+commons-second-round/25-a.jpg,commons-round2-52,validation,USB-A,0,,,0,0,1
+commons-second-round/26-l.jpg,commons-round2-53,train,Lightning,0,,0,1,0,0
+commons-second-round/27-a.jpg,commons-round2-53,train,USB-A,0,,,0,0,1
+commons-second-round/28-a.jpg,commons-round2-56,train,USB-A,0,,,0,0,1
+commons-second-round/29-a.jpg,commons-round2-57,train,USB-A,0,,,0,0,1
+commons-second-round/30-a.jpg,commons-round2-59,train,USB-A,0,,1,0,0,1
+commons-second-round/31-a.jpg,commons-round2-60,train,USB-A,0,,,0,0,1
+commons-second-round/32-a.jpg,commons-round2-61,train,USB-A,0,,1,0,0,1
+commons-second-round/33-a.jpg,commons-round2-64,train,USB-A,0,,,0,0,1
+commons-second-round/34-a.jpg,commons-round2-65,validation,USB-A,0,,,0,0,1
+commons-second-round/35-a.jpg,commons-round2-66,validation,USB-A,0,,1,0,0,1

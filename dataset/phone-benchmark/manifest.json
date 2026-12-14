@@ -1,0 +1,228 @@
+[
+  {
+    "image": "01-c.jpg",
+    "connector": "USB-C",
+    "group": "102",
+    "capture": "camera",
+    "camera": "ILCE-7RM3",
+    "author": "Tony Webster from Minneapolis, Minnesota, United States",
+    "source": "https://commons.wikimedia.org/wiki/File:USB_Type-C_Charging_Cable_for_Apple_MacBook_Pro_(45718811934).jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "crop": null
+  },
+  {
+    "image": "02-c.jpg",
+    "connector": "USB-C",
+    "group": "104",
+    "capture": "phone",
+    "camera": "SM-A520F",
+    "author": "Fructibus",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_cable_2017_A.jpg",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "crop": [
+      0.73,
+      0.51,
+      1,
+      0.97
+    ]
+  },
+  {
+    "image": "03-c.jpg",
+    "connector": "USB-C",
+    "group": "105",
+    "capture": "unknown",
+    "camera": "",
+    "author": "Vitaium",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_version_3.2.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": null
+  },
+  {
+    "image": "04-c.jpg",
+    "connector": "USB-C",
+    "group": "107",
+    "capture": "phone",
+    "camera": "iPhone 6",
+    "author": "Wikideas1",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": null
+  },
+  {
+    "image": "05-l.jpg",
+    "connector": "Lightning",
+    "group": "108",
+    "capture": "unknown",
+    "camera": "",
+    "author": "UR3IRS",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_to_USB_Cable.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "crop": [
+      0.28,
+      0.76,
+      0.65,
+      1
+    ]
+  },
+  {
+    "image": "06-l.jpg",
+    "connector": "Lightning",
+    "group": "109",
+    "capture": "unknown",
+    "camera": "",
+    "author": "Schekinov Alexey Victorovich",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C_USB_%E2%86%92_Lightning.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": [
+      0.11,
+      0.55,
+      0.39,
+      0.92
+    ]
+  },
+  {
+    "image": "07-l.jpg",
+    "connector": "Lightning",
+    "group": "121",
+    "capture": "camera",
+    "camera": "E-3",
+    "author": "William Warby from London, England",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_Cable_(11729396666).jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "crop": null
+  },
+  {
+    "image": "08-l.jpg",
+    "connector": "Lightning",
+    "group": "36",
+    "capture": "phone",
+    "camera": "iPhone 16",
+    "author": "Kyu3a",
+    "source": "https://commons.wikimedia.org/wiki/File:Lightning_USB_type_C_cable_-_1.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": [
+      0.56,
+      0.02,
+      0.83,
+      0.23
+    ]
+  },
+  {
+    "image": "09-m.jpg",
+    "connector": "Micro-USB (Micro-B)",
+    "group": "49",
+    "capture": "phone",
+    "camera": "LGUS991",
+    "author": "trekkyandy",
+    "source": "https://commons.wikimedia.org/wiki/File:USB_On_The_Go_(OTG)_Cable_(20170828_204141).jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "crop": [
+      0.17,
+      0.54,
+      0.58,
+      0.91
+    ]
+  },
+  {
+    "image": "10-m.jpg",
+    "connector": "Micro-USB (Micro-B)",
+    "group": "50",
+    "capture": "unknown",
+    "camera": "",
+    "author": "SIMOBORTOLO",
+    "source": "https://commons.wikimedia.org/wiki/File:Usb_otg.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": [
+      0.7,
+      0.09,
+      1,
+      0.7
+    ]
+  },
+  {
+    "image": "11-m.jpg",
+    "connector": "Micro-USB (Micro-B)",
+    "group": "111",
+    "capture": "camera",
+    "camera": "DMC-LX2",
+    "author": "Reinraum",
+    "source": "https://commons.wikimedia.org/wiki/File:Micro_USB_phone_charger.jpg",
+    "license": "Public domain",
+    "crop": [
+      0.43,
+      0.1,
+      0.84,
+      0.62
+    ]
+  },
+  {
+    "image": "12-m.jpg",
+    "connector": "Micro-USB (Micro-B)",
+    "group": "110",
+    "capture": "camera",
+    "camera": "PENTAX K-3         ",
+    "author": "TAKA@P.P.R.S",
+    "source": "https://commons.wikimedia.org/wiki/File:Creative_Sound_Blaster_Roar_007_(15521735192).jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "crop": [
+      0.77,
+      0.52,
+      1,
+      0.81
+    ]
+  },
+  {
+    "image": "13-a.jpg",
+    "connector": "USB-A",
+    "group": "104",
+    "capture": "phone",
+    "camera": "SM-A520F",
+    "author": "Fructibus",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_cable_2017_A.jpg",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "crop": [
+      0,
+      0.46,
+      0.32,
+      0.91
+    ]
+  },
+  {
+    "image": "14-a.jpg",
+    "connector": "USB-A",
+    "group": "114",
+    "capture": "unknown",
+    "camera": "",
+    "author": "Wikideas1",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-A.webp",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "crop": null
+  },
+  {
+    "image": "15-a.jpg",
+    "connector": "USB-A",
+    "group": "115",
+    "capture": "unknown",
+    "camera": "",
+    "author": "Emilian Robert Vicol from Com. Balanesti, Romania",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-male-A-type_93790-480x360_(4817557060).jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "crop": null
+  },
+  {
+    "image": "16-a.jpg",
+    "connector": "USB-A",
+    "group": "119",
+    "capture": "phone",
+    "camera": "FS8002",
+    "author": "OnionBulb",
+    "source": "https://commons.wikimedia.org/wiki/File:Sharp_mobile_Z2_FS8002_adapter_20170122.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "crop": [
+      0.34,
+      0.11,
+      0.57,
+      0.4
+    ]
+  }
+]

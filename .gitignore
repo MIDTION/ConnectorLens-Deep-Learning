@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.py[cod]
+*.keras
+backend/weights/mobileclip2-s0/
+backend/weights/mobileclip2-s2/
+backend/weights/openclip-convnext-large-320/
+.env*
+!.env.example
