@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  ArrowLeft, ArrowRight, BrainCircuit, Cable, Camera, ChartNoAxesCombined, CircleAlert,
-  CircleCheck, CircleHelp, FileUp, History, Hourglass, ImagePlus, ScanLine, SlidersHorizontal, X, Zap,
+  ArrowLeft, ArrowRight, Cable, Camera, ChartNoAxesCombined, CircleAlert,
+  CircleCheck, CircleHelp, Crop as CropIcon, FileUp, History, Hourglass, ImagePlus, ScanLine, X,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { allowedTypes, useAnalysis } from "./analysis-state";
 import type { Crop } from "./analysis-state";
@@ -15,6 +15,7 @@ import {
 } from "./connector-data";
 import type { ModelId, Result, Sample, SampleId } from "./connector-data";
 import { DecisionDetails } from "./decision-details";
+import { CableDisplay } from "./cable-display";
 
 const firstSample = samples[0];
 const modelName = (id: ModelId) => models.find((model) => model.id === id)?.name;
@@ -35,12 +36,10 @@ function Header({ screen }: { screen: "results" | "upload" | "details" }) {
           </Link>
         )}
         <nav aria-label="นำทางระหว่างหน้า">
-          {screen === "results" && <Link href="/upload" className="nav-pill"><FileUp /> อัปโหลดและเลือกโมเดล</Link>}
+          {screen === "results" && <Link href="/upload" className="nav-pill"><FileUp /> อัปโหลด</Link>}
           {screen === "upload" && <Link href="/" className="nav-pill"><ChartNoAxesCombined /> หน้าผลลัพธ์</Link>}
-          <Link href="/logs" className="nav-pill" prefetch={false}><History /> ประวัติการวิเคราะห์</Link>
+          <Link href="/logs" className="nav-pill" prefetch={false}><History /> ประวัติ</Link>
           <a href="/s2-results.html" className="nav-pill" target="_blank" rel="noopener"><ChartNoAxesCombined /> ผลการทดลอง</a>
-          {screen === "results" && <span className="badge mint"><BrainCircuit /> สูงสุด {connectors.length} ชนิด</span>}
-          {screen === "upload" && <span className="badge mint"><SlidersHorizontal /> เตรียมภาพและเลือกโมเดล</span>}
         </nav>
       </div>
     </header>
@@ -74,7 +73,7 @@ function PhotoCredit({ sample }: { sample?: Sample }) {
 
 const rotations = ["0", "90", "180", "270"] as const;
 
-function CropPicker({ source }: { source: string }) {
+function CropPicker({ source, children }: { source: string; children?: ReactNode }) {
   const { busy, crop, rotation, changeCrop, changeRotation } = useAnalysis();
   const [open, setOpen] = useState(false);
   const [first, setFirst] = useState<[number, number]>();
@@ -101,18 +100,20 @@ function CropPicker({ source }: { source: string }) {
 
   return (
     <div className="stack-small">
-      <div className="controls">
-        <button className="button compact" type="button" disabled={busy} aria-expanded={open} onClick={() => {
+      <div className={children ? "controls image-actions" : "controls"}>
+        {children}
+        <button className="button compact crop-toggle" type="button" disabled={busy} aria-expanded={open}
+          title={open ? "ปิดเครื่องมือ" : "ครอปภาพ"} onClick={() => {
           setOpen(!open);
           setFirst(undefined);
           setMessage("");
-        }}>{open ? "ปิดเครื่องมือเลือกหัวเสียบ" : crop ? "ปรับกรอบหัวเสียบ" : "เลือกหัวเสียบหนึ่งหัว"}</button>
-        {crop && <button className="button compact" type="button" disabled={busy} onClick={() => {
+        }}><CropIcon /><span>{open ? "ปิดเครื่องมือ" : crop ? "ปรับกรอบหัวเสียบ" : "ครอปภาพ"}</span></button>
+      </div>
+      {crop && <div className="controls"><button className="button compact" type="button" disabled={busy} onClick={() => {
           changeCrop();
           setFirst(undefined);
           setMessage("");
-        }}>ใช้ทั้งภาพ</button>}
-      </div>
+        }}>ใช้ทั้งภาพ</button></div>}
       {open && <>
         <p role="status">{message || (first ? "เลือกมุมตรงข้ามให้กรอบครอบปลายโลหะของหัวเดียว" : "แตะสองมุมตรงข้ามรอบหัวเดียว หรือใช้ปุ่มลูกศรและ Enter")}</p>
         <button className="crop-target" type="button" disabled={busy} aria-label="กำหนดมุมของกรอบหัวเสียบ"
@@ -153,6 +154,17 @@ function PictureControls({ upload = false, initialSample }: { upload?: boolean; 
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const source = imageUrl ?? (initialSample && samplePath(initialSample));
+  const actions = <>
+    <button type="button" className="button" disabled={busy} onClick={() => input.current?.click()}><FileUp /> อัปโหลดรูป</button>
+    <select aria-label="เลือกภาพตัวอย่าง" disabled={busy} value={(sample ?? initialSample)?.id ?? ""}
+      onChange={event => {
+        const next = samples.find(item => item.id === event.target.value);
+        if (next) updateSelection({ sample: next });
+      }}>
+      <option value="" disabled>เลือกภาพตัวอย่าง</option>
+      {samples.map(item => <option key={item.id} value={item.id}>ตัวอย่าง · {item.name}</option>)}
+    </select>
+  </>;
 
   return (
     <div className="column">
@@ -199,7 +211,7 @@ function PictureControls({ upload = false, initialSample }: { upload?: boolean; 
           </div>
         )}
       </div>
-      {source && <CropPicker key={source} source={source} />}
+      {source && <CropPicker key={source} source={source}>{!upload && actions}</CropPicker>}
       {upload ? (
         <>
           <div className="photo-tip"><Camera /> <p>คำแนะนำ: ถ่ายหัวเสียบหนึ่งหัวแบบเฉียงเล็กน้อย ให้เห็นด้านหน้าและด้านบน</p></div>
@@ -211,10 +223,7 @@ function PictureControls({ upload = false, initialSample }: { upload?: boolean; 
             onClick={() => input.current?.click()}><FileUp /> เปลี่ยนไฟล์รูปภาพ</button>}
         </>
       ) : (
-        <div className="controls">
-          <button type="button" className="button compact" disabled={busy} onClick={() => input.current?.click()}><FileUp /> อัปโหลดรูป</button>
-          <SampleChoices selected={(sample ?? initialSample)?.id} disabled={busy} onSelect={(item) => updateSelection({ sample: item })} />
-        </div>
+        !source && <div className="controls image-actions">{actions}</div>
       )}
       <PhotoCredit sample={sample} />
     </div>
@@ -224,6 +233,14 @@ function PictureControls({ upload = false, initialSample }: { upload?: boolean; 
 function ModelChoices({ expanded = false }: { expanded?: boolean }) {
   const { model, chooseModel, busy } = useAnalysis();
   const name = useId();
+  if (!expanded) return (
+    <label className="model-select">
+      โมเดลวิเคราะห์
+      <select value={model.id} disabled={busy} onChange={event => chooseModel(event.target.value as ModelId)}>
+        {models.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
+      </select>
+    </label>
+  );
   return (
     <fieldset className={`model-choices${expanded ? " expanded" : ""}`} disabled={busy}>
       <legend className={expanded ? "sr-only" : "caption"}>โมเดลที่ใช้วิเคราะห์ภาพ</legend>
@@ -281,21 +298,9 @@ export function UploadScreen() {
       <Header screen="upload" />
       <main className="frame main">
         <section className="column">
-          <Heading title="อัปโหลดรูปภาพและเลือกโมเดล">
-            อัปโหลดภาพหัวเสียบหนึ่งหัว เลือก Simple CNN หรือ MobileNetV3Small แล้วกดวิเคราะห์ภาพ
+          <Heading title="อัปโหลดภาพและเลือกโมเดล">
+            เลือกภาพที่เห็นปลายหัวชาร์จชัดเจน แล้วเลือกโมเดลที่ต้องการทดลอง
           </Heading>
-          <ol className="process">
-            <li className="subtle">
-              <span className="step-number mono">1</span>
-              <div><strong>CNN ทำนายลักษณะหลายรายการจากภาพ</strong>
-                <p>ประเมินลักษณะ เช่น ทรงรีแบน สมมาตรบน–ล่าง ปลายหัวเป็นช่อง และมีแถบหน้าสัมผัสบนผิว</p></div>
-            </li>
-            <li className="subtle">
-              <span className="step-number mono">2</span>
-              <div><strong>เทียบกับกฎเพื่อสรุปชนิดหัวสาย</strong>
-                <p>เปรียบเทียบกับชนิดหัวสายที่โมเดลรองรับ หากลักษณะสำคัญยังไม่ครบ ระบบจะแจ้งว่ายังระบุชนิดหัวสายไม่ได้</p></div>
-            </li>
-          </ol>
         </section>
         <form className="stage glass upload-stage" onSubmit={async (event) => {
           event.preventDefault();
@@ -317,6 +322,7 @@ export function UploadScreen() {
 }
 
 function Summary({ result, model }: { result: Result; model: ModelId }) {
+  const [all, setAll] = useState(false);
   return (
     <div className="column summary">
       <div className="summary-title">
@@ -329,9 +335,13 @@ function Summary({ result, model }: { result: Result; model: ModelId }) {
         {!result.connector && <p>{result.rejection === "unknown" ? "ภาพนี้อาจเป็นวัตถุอื่น ลองเลือกกรอบเฉพาะหัวชาร์จ" : retryPhoto}</p>}
       </div>
       <div className="stack-small">
-        <h3>คะแนนความคล้ายของหัวชาร์จแต่ละชนิด</h3>
+        <div className="row"><h3>คะแนนความคล้าย</h3>
+          <button className="toggle-scores" type="button" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? "แสดง 3 อันดับแรก" : `ดูทั้งหมด ${result.similarities.length} ชนิด`}
+          </button>
+        </div>
         <ul className="score-list">
-          {result.similarities.map(({ connector, score }) => (
+          {result.similarities.slice(0, all ? undefined : 3).map(({ connector, score }) => (
             <li key={connector} className={`score-card${connector === result.connector ? " detected" : ""}`}>
               <div className="row score-row"><strong>{connector}</strong><span className="mono">{score.toFixed(3)}</span></div>
             </li>
@@ -346,14 +356,20 @@ function Summary({ result, model }: { result: Result; model: ModelId }) {
 }
 export function ResultsScreen() {
   const { selection, model, modelReady, result, busy, error, analyze } = useAnalysis();
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (result && matchMedia("(max-width: 880px)").matches) {
+      panel.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+  }, [result]);
   const initialSample = selection === undefined && !error ? firstSample : undefined;
   const data = result?.data;
   return (
     <>
       <Header screen="results" />
       <main className="frame main">
-        <Heading title="จำแนกประเภทขั้วต่อสายชาร์จ">
-          เลือกภาพหัวเสียบแล้วดูว่าตรงกับหัวสายชนิดใดใน {connectors.length} ชนิดที่โมเดลนี้รองรับ
+        <Heading title="ตรวจชนิดหัวชาร์จ">
+          อัปโหลดภาพหรือเลือกตัวอย่างเพื่อเทียบกับหัวชาร์จ {connectors.length} ชนิด
         </Heading>
         <div className="stage glass results-stage">
           <form className="column" onSubmit={(event) => { event.preventDefault(); void analyze(initialSample); }}>
@@ -365,26 +381,22 @@ export function ResultsScreen() {
               <AnalyzeButton disabled={!selection && !initialSample} />
             </div>
           </form>
-          <section className="panel subtle result-panel" aria-label="ผลการวิเคราะห์" aria-busy={busy}>
+          <section ref={panel} className="panel subtle result-panel" aria-label="ผลการวิเคราะห์" aria-busy={busy}>
             <div className="row meter">
               <strong>ผลการวิเคราะห์</strong>
               <span className="mono">{busy ? "SCANNING" : error ? "ERROR" : result ? "DONE" : "STANDBY"}</span>
             </div>
             {result ? <Summary result={result.data} model={result.model} /> : (
               <div className="empty-result" role="status">
-                <div className="cables" aria-hidden="true">
-                  <span className="plug"><i /></span>
-                  {busy ? <Hourglass /> : <Zap />}
-                  <span className="plug type-a"><i /></span>
-                </div>
-                <strong>{busy ? "กำลังวิเคราะห์ภาพ" : "ยังไม่มีผลการวิเคราะห์"}</strong>
-                {!busy && <p>เมื่อวิเคราะห์เสร็จ ระบบจะแสดงชนิดหัวสายและคะแนนความคล้ายที่นี่</p>}
+                <CableDisplay busy={busy} />
+                <strong>{busy ? "กำลังวิเคราะห์ภาพ" : error ? "ตรวจสอบภาพอีกครั้ง" : "พร้อมวิเคราะห์"}</strong>
+                {!busy && <p>{error ? "ลองเปลี่ยนภาพหรือเลือกโมเดลอื่น" : "กดวิเคราะห์ภาพเพื่อดูชนิดหัวชาร์จและคะแนนความคล้าย"}</p>}
               </div>
             )}
           </section>
         </div>
-        <section className="column" aria-label="หัวสายที่โมเดลรองรับ">
-          <div className="row"><h2 className="section-title">หัวสายที่โมเดลรองรับ ({connectors.length} ชนิด)</h2></div>
+        <details className="catalog">
+          <summary>หัวชาร์จที่รองรับ {connectors.length} ชนิด</summary>
           <div className="classes-grid">
             {connectors.map((item) => (
               <article className={`glass class-card${item.connector === data?.connector ? " detected" : ""}`} key={item.connector}>
@@ -395,7 +407,7 @@ export function ResultsScreen() {
               </article>
             ))}
           </div>
-        </section>
+        </details>
       </main>
     </>
   );

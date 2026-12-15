@@ -62,6 +62,24 @@ npm run dev
 
 คำสั่งนี้ดาวน์โหลดไฟล์โมเดลรวมประมาณ 1.81 GB ลงใน `backend/weights/` และใช้ CPU วิเคราะห์ในเครื่อง หากต้องการติดตั้งเพียงหนึ่งโมเดล ให้ใส่ `mobileclip2-s2` หรือ `openclip-convnext-large-320` ต่อท้ายคำสั่ง หลังติดตั้ง ให้เปิดเว็บใหม่เพื่ออัปเดตสถานะโมเดล
 
+### ประวัติการวิเคราะห์
+
+FastAPI อ่านและเขียนประวัติผ่าน MySQL เท่านั้น ดูที่ [ประวัติการวิเคราะห์](http://localhost:3000/logs) ผู้ที่เข้าถึงหน้าเว็บได้จะเห็นประวัติร่วมกัน หากไม่มีการตั้งค่าฐานข้อมูล ระบบวิเคราะห์ภาพยังทำงานได้ แต่จะไม่บันทึกผลและหน้าอ่านประวัติจะไม่พร้อมใช้งาน
+
+เครื่องพัฒนานี้ติดตั้ง MySQL Community Server 8.4 แบบต่อผู้ใช้ที่ `%LOCALAPPDATA%\ConnectorLens` และตั้งให้เริ่มเมื่อลงชื่อเข้า Windows ใช้ TCP `127.0.0.1:3307` เพื่อแยกจาก XAMPP ฐานข้อมูล `connectorlens` ตาราง `analysis_logs` บัญชี `cl_reader` มีสิทธิ์ SELECT และ `cl_writer` มีสิทธิ์ INSERT เท่านั้น
+
+FastAPI อ่านการตั้งค่าจาก `%LOCALAPPDATA%\ConnectorLens\fastapi.json` หากไม่ได้ตั้งตัวแปร `CONNECTORLENS_MYSQL_DATABASE` ในเทอร์มินัล หากตั้งตัวแปรนี้แล้วจะใช้การตั้งค่าจาก environment ทั้งชุด เก็บไฟล์นี้และ `admin.ini` ไว้นอก Git และห้ามแนบกับงานส่ง ไฟล์ SQLite เดิมเก็บเป็นสำเนาสำรองหลังย้ายด้วย [migrate_history.py](backend/migrate_history.py)
+
+ตรวจการเชื่อมต่อบนเครื่องนี้ใน PowerShell โดยไม่แสดงรหัสผ่าน
+
+```powershell
+$dbFolder = Join-Path $env:LOCALAPPDATA 'ConnectorLens'
+& "$dbFolder\mysql-8.4.13.1-winx64\bin\mysql.exe" "--defaults-file=$dbFolder\admin.ini" -e "SELECT VERSION(), @@port, COUNT(*) FROM connectorlens.analysis_logs"
+Invoke-RestMethod http://127.0.0.1:8000/logs
+```
+
+หากใช้ MySQL Workbench ให้เลือก Standard TCP/IP, Hostname `127.0.0.1`, Port `3307`, Username `cl_reader`, Default Schema `connectorlens` โดยใช้ค่าจากช่อง `CONNECTORLENS_MYSQL_READ_PASSWORD` ในไฟล์ตั้งค่าฝั่ง FastAPI บนเครื่องนี้ ห้ามส่งรหัสผ่านผ่านแชต
+
 ### เก็บประวัติการวิเคราะห์ด้วย MySQL
 
 FastAPI เก็บประวัติเมื่อกำหนด `CONNECTORLENS_MYSQL_DATABASE` ติดตั้งไดรเวอร์เสริมด้วยคำสั่งนี้

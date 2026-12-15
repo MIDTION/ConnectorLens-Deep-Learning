@@ -4,6 +4,7 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .venv/
+/backend/analysis.sqlite3*
 __pycache__/
 *.py[cod]
 *.keras
