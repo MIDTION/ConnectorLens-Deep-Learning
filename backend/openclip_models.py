@@ -3,14 +3,16 @@ from functools import lru_cache
 from importlib.util import find_spec
 from threading import Lock
 from typing import NamedTuple
+from pathlib import Path
 
-from .mobileclip import PROMPTS, prompt_prototypes, prompt_result, unit_vectors
+from .mobileclip import OTHER_PROMPTS, PROMPTS, prompt_prototypes, prompt_result, ranked_result, unit_vectors
 from .models import MODELS_DIR
 
 
 class OpenClipModel(str, Enum):
     MOBILECLIP_S2 = "mobileclip2-s2"
     CONVNEXT_LARGE = "openclip-convnext-large-320"
+    S2_TUNED = "mobileclip2-s2-finetuned"
 
 
 class Checkpoint(NamedTuple):
@@ -30,10 +32,16 @@ CHECKPOINTS = {
         "654d0f80ff73c58e7281a3ca7dc425589049e2e1",
     ),
 }
+BASE = OpenClipModel.MOBILECLIP_S2
+TUNED = OpenClipModel.S2_TUNED
+CHECKPOINTS[TUNED] = CHECKPOINTS[BASE]._replace(name="MobileCLIP2-S2 Fine-tuned")
+TAIL_PATH = Path(__file__).resolve().parents[1] / "dataset" / "s2-finetune" / "best.pt"
 _load_lock = Lock()
 
 
 def available(model_id: OpenClipModel) -> bool:
+    if model_id == TUNED:
+        return TAIL_PATH.is_file() and available(BASE)
     if find_spec("open_clip") is None:
         return False
     directory = MODELS_DIR / model_id.value
@@ -53,27 +61,52 @@ def load_encoders(model_id: OpenClipModel):
     # Apple's OpenCLIP inference uses the S2 tokenizer with zero padding.
     # The Hub tokenizer config pads with EOS, which distorts these text embeddings.
     tokenizer_model = "MobileCLIP2-S2" if model_id == OpenClipModel.MOBILECLIP_S2 else local_model
-    tokens = open_clip.get_tokenizer(tokenizer_model)(list(PROMPTS))
+    tokens = open_clip.get_tokenizer(tokenizer_model)(list(PROMPTS + OTHER_PROMPTS))
     with torch.inference_mode():
         features = model.encode_text(tokens).numpy()
-    prototypes, prompt_vectors = prompt_prototypes(features)
-    return model, preprocess, prototypes, prompt_vectors
+    prototypes, prompt_vectors = prompt_prototypes(features[:len(PROMPTS)])
+    return model, preprocess, prototypes, prompt_vectors, unit_vectors(features[len(PROMPTS):])
+
+
+@lru_cache(maxsize=1)
+def load_tail():
+    from copy import deepcopy
+    import torch
+    from .finetune_s2 import Tail, NAMES
+
+    saved = torch.load(TAIL_PATH, map_location="cpu", weights_only=True)
+    if saved["names"] != NAMES or saved["revision"] != CHECKPOINTS[BASE].revision:
+        raise ValueError("S2 checkpoint class list or base revision mismatch")
+    model, _, text, _, _ = load_encoders(BASE)
+    # Loading the adapted layers must leave the shared stock S2 intact.
+    tail = deepcopy(Tail(model.visual.trunk, text))
+    tail.load_state_dict(saved["state"])
+    return tail.eval().requires_grad_(False)
 
 
 def classify(model_id: OpenClipModel, image):
     import torch
 
     with _load_lock:
-        model, preprocess, prototypes, prompt_vectors = load_encoders(model_id)
+        model, preprocess, prototypes, prompt_vectors, others = load_encoders(BASE if model_id == TUNED else model_id)
+        tail = load_tail() if model_id == TUNED else None
     with torch.inference_mode():
-        embedding = model.encode_image(preprocess(image).unsqueeze(0)).numpy()
-    return prompt_result(unit_vectors(embedding)[0], prototypes, prompt_vectors)
+        pixels = preprocess(image).unsqueeze(0)
+        if tail is not None:
+            trunk = model.visual.trunk
+            features = trunk.stages(trunk.stem(pixels))
+            # Rank with trained cosine scores. Keep the original image/text space for Unknown.
+            scores = tail.cosine(features)[0].numpy()
+            original = trunk.head(trunk.final_conv(features)).numpy()
+            return ranked_result(scores, unit_vectors(original)[0], prompt_vectors, others)
+        embedding = model.encode_image(pixels).numpy()
+    return prompt_result(unit_vectors(embedding)[0], prototypes, prompt_vectors, others)
 
 
 def download_weights(model_ids):
     from huggingface_hub import snapshot_download
 
-    for model_id in model_ids:
+    for model_id in dict.fromkeys(BASE if m == TUNED else m for m in model_ids):
         checkpoint = CHECKPOINTS[model_id]
         snapshot_download(
             repo_id=checkpoint.repository,

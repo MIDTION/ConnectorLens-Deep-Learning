@@ -2,7 +2,7 @@
 
 import {
   ArrowLeft, ArrowRight, BrainCircuit, Cable, Camera, ChartNoAxesCombined, CircleAlert,
-  CircleCheck, CircleHelp, FileUp, History, Hourglass, ImagePlus, ScanLine, SlidersHorizontal, X,
+  CircleCheck, CircleHelp, FileUp, History, Hourglass, ImagePlus, ScanLine, SlidersHorizontal, X, Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { allowedTypes, useAnalysis } from "./analysis-state";
 import type { Crop } from "./analysis-state";
 import {
-  models, noMatch, retryPhoto, samplePath, samples,
+  connectors, models, noMatch, retryPhoto, samplePath, samples,
 } from "./connector-data";
 import type { ModelId, Result, Sample, SampleId } from "./connector-data";
 import { DecisionDetails } from "./decision-details";
@@ -38,7 +38,8 @@ function Header({ screen }: { screen: "results" | "upload" | "details" }) {
           {screen === "results" && <Link href="/upload" className="nav-pill"><FileUp /> อัปโหลดและเลือกโมเดล</Link>}
           {screen === "upload" && <Link href="/" className="nav-pill"><ChartNoAxesCombined /> หน้าผลลัพธ์</Link>}
           <Link href="/logs" className="nav-pill" prefetch={false}><History /> ประวัติการวิเคราะห์</Link>
-          {screen === "results" && <span className="badge mint"><BrainCircuit /> รองรับ 4 ชนิด</span>}
+          <a href="/s2-results.html" className="nav-pill" target="_blank" rel="noopener"><ChartNoAxesCombined /> ผลการทดลอง</a>
+          {screen === "results" && <span className="badge mint"><BrainCircuit /> สูงสุด {connectors.length} ชนิด</span>}
           {screen === "upload" && <span className="badge mint"><SlidersHorizontal /> เตรียมภาพและเลือกโมเดล</span>}
         </nav>
       </div>
@@ -203,7 +204,7 @@ function PictureControls({ upload = false, initialSample }: { upload?: boolean; 
         <>
           <div className="photo-tip"><Camera /> <p>คำแนะนำ: ถ่ายหัวเสียบหนึ่งหัวแบบเฉียงเล็กน้อย ให้เห็นด้านหน้าและด้านบน</p></div>
           <div className="stack-small">
-            <span className="caption">หรือเลือกภาพตัวอย่างจาก 4 ชนิด:</span>
+            <span className="caption">หรือเลือกภาพตัวอย่างจาก {samples.length} ชนิด</span>
             <SampleChoices selected={sample?.id} disabled={busy} thumbnails onSelect={(item) => updateSelection({ sample: item })} />
           </div>
           {source && <button type="button" className="button compact fit" disabled={busy}
@@ -232,7 +233,7 @@ function ModelChoices({ expanded = false }: { expanded?: boolean }) {
             <input className="sr-only" type="radio" name={name} value={item.id} checked={model.id === item.id}
               onChange={() => chooseModel(item.id)} />
             <span>
-              <span className="model-name mono">{item.name}</span>
+              <span className="model-name mono">{item.name} · {connectors.length} ชนิด</span>
               {expanded && <span className="model-description">{item.description}</span>}
             </span>
             <span className="radio-mark" aria-hidden="true" />
@@ -292,7 +293,7 @@ export function UploadScreen() {
             <li className="subtle">
               <span className="step-number mono">2</span>
               <div><strong>เทียบกับกฎเพื่อสรุปชนิดหัวสาย</strong>
-                <p>สรุปเป็น USB-C, Lightning, Micro-USB หรือ USB-A หากลักษณะสำคัญยังไม่ครบ ระบบจะแจ้งว่ายังระบุชนิดหัวสายไม่ได้</p></div>
+                <p>เปรียบเทียบกับชนิดหัวสายที่โมเดลรองรับ หากลักษณะสำคัญยังไม่ครบ ระบบจะแจ้งว่ายังระบุชนิดหัวสายไม่ได้</p></div>
             </li>
           </ol>
         </section>
@@ -324,10 +325,11 @@ function Summary({ result, model }: { result: Result; model: ModelId }) {
           <span className="badge mint mono">{modelName(model)}</span>
         </div>
         <h2 className={`display${result.connector ? " conclusion" : ""}`}>{result.connector ?? noMatch}</h2>
-        {!result.connector && <p>{retryPhoto}</p>}
+        {result.auto_crop && <p>ระบบตัดขอบพื้นหลังอัตโนมัติ</p>}
+        {!result.connector && <p>{result.rejection === "unknown" ? "ภาพนี้อาจเป็นวัตถุอื่น ลองเลือกกรอบเฉพาะหัวชาร์จ" : retryPhoto}</p>}
       </div>
       <div className="stack-small">
-        <h3>{result.prompt_matches ? "คะแนนความคล้ายกับคำอธิบายหัวเสียบ" : "คะแนนความคล้ายกับภาพอ้างอิง"}</h3>
+        <h3>คะแนนความคล้ายของหัวชาร์จแต่ละชนิด</h3>
         <ul className="score-list">
           {result.similarities.map(({ connector, score }) => (
             <li key={connector} className={`score-card${connector === result.connector ? " detected" : ""}`}>
@@ -351,7 +353,7 @@ export function ResultsScreen() {
       <Header screen="results" />
       <main className="frame main">
         <Heading title="จำแนกประเภทขั้วต่อสายชาร์จ">
-          เลือกภาพหัวเสียบแล้วดูว่าตรงกับหัวสายชนิดใดใน 4 ชนิดที่รองรับ
+          เลือกภาพหัวเสียบแล้วดูว่าตรงกับหัวสายชนิดใดใน {connectors.length} ชนิดที่โมเดลนี้รองรับ
         </Heading>
         <div className="stage glass results-stage">
           <form className="column" onSubmit={(event) => { event.preventDefault(); void analyze(initialSample); }}>
@@ -364,20 +366,28 @@ export function ResultsScreen() {
             </div>
           </form>
           <section className="panel subtle result-panel" aria-label="ผลการวิเคราะห์" aria-busy={busy}>
+            <div className="row meter">
+              <strong>ผลการวิเคราะห์</strong>
+              <span className="mono">{busy ? "SCANNING" : error ? "ERROR" : result ? "DONE" : "STANDBY"}</span>
+            </div>
             {result ? <Summary result={result.data} model={result.model} /> : (
               <div className="empty-result" role="status">
-                <span className="image-symbol">{busy ? <Hourglass /> : <ScanLine />}</span>
+                <div className="cables" aria-hidden="true">
+                  <span className="plug"><i /></span>
+                  {busy ? <Hourglass /> : <Zap />}
+                  <span className="plug type-a"><i /></span>
+                </div>
                 <strong>{busy ? "กำลังวิเคราะห์ภาพ" : "ยังไม่มีผลการวิเคราะห์"}</strong>
                 {!busy && <p>เมื่อวิเคราะห์เสร็จ ระบบจะแสดงชนิดหัวสายและคะแนนความคล้ายที่นี่</p>}
               </div>
             )}
           </section>
         </div>
-        <section className="column" aria-label="หัวสายที่รองรับ 4 ชนิด">
-          <div className="row"><h2 className="section-title">หัวสายที่รองรับ (4 ชนิด)</h2></div>
+        <section className="column" aria-label="หัวสายที่โมเดลรองรับ">
+          <div className="row"><h2 className="section-title">หัวสายที่โมเดลรองรับ ({connectors.length} ชนิด)</h2></div>
           <div className="classes-grid">
-            {samples.map((item) => (
-              <article className={`glass class-card${item.connector === data?.connector ? " detected" : ""}`} key={item.id}>
+            {connectors.map((item) => (
+              <article className={`glass class-card${item.connector === data?.connector ? " detected" : ""}`} key={item.connector}>
                 <div className="row"><h3>{item.name}</h3>
                   {item.connector === data?.connector && <span className="badge mint">ชนิดที่สรุปได้</span>}
                 </div>

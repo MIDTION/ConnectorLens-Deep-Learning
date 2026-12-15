@@ -67,7 +67,8 @@ export function DecisionDetails({ result, modelName, imageUrl, filename, cropNot
       <section className="decision-panel decision-ranking" aria-labelledby="decision-ranking-title">
         <div className="decision-heading">
           <h2 id="decision-ranking-title">คะแนนความคล้าย</h2>
-          <p>{result.prompt_matches ? "เทียบภาพกับคำอธิบายแต่ละชนิด" : "เทียบกับภาพอ้างอิงของแต่ละชนิด"}</p>
+          <p>เรียงคะแนนของหัวชาร์จแต่ละชนิดจากมากไปน้อย</p>
+          {!!result.decision.image_weight && <p>คะแนนรวมมาจากความคล้ายกับภาพฝึก {Math.round(result.decision.image_weight * 100)}% และคำอธิบาย {Math.round((1 - result.decision.image_weight) * 100)}%</p>}
         </div>
         <table className="decision-score-table" aria-labelledby="decision-ranking-title">
           <thead><tr><th scope="col">ชนิดหัวเสียบ</th><th scope="col">คะแนน</th><th scope="col">สเกล %</th></tr></thead>
@@ -86,7 +87,10 @@ export function DecisionDetails({ result, modelName, imageUrl, filename, cropNot
       <section className="decision-panel decision-criteria" aria-labelledby="decision-criteria-title">
         <div className="decision-heading">
           <h2 id="decision-criteria-title">เกณฑ์การตัดสินใจ</h2>
-          <p>ระบบสรุปชนิดหัวเสียบเมื่อผ่านทั้งสองเกณฑ์</p>
+          <p>ระบบสรุปชนิดหัวเสียบเมื่อผ่านทุกเกณฑ์</p>
+          {result.auto_crop && <p>ระบบตัดขอบพื้นหลังอัตโนมัติก่อนวิเคราะห์</p>}
+          {result.decision.other_score != null && result.decision.text_score != null &&
+            <p>คะแนนคำอธิบายหัวชาร์จ ({result.decision.text_score.toFixed(3)}) ต้องสูงกว่าวัตถุอื่น ({result.decision.other_score.toFixed(3)}) · {result.rejection === "unknown" ? "ไม่ผ่าน" : "ผ่าน"}</p>}
         </div>
         {first && second && <p className="decision-pair">{first.connector} เทียบกับ {second.connector}</p>}
         <dl className="decision-checks">
@@ -139,7 +143,7 @@ function ScoreCalculation({ result, first, second }: {
           <h3>แปลงเป็นเวกเตอร์</h3>
           <p>{usesText
             ? "u คือเวกเตอร์ของภาพที่วิเคราะห์ ส่วน v คือเวกเตอร์ตัวแทนของหัวเสียบแต่ละชนิด โมเดลหา v โดยเฉลี่ยเวกเตอร์หน่วยของคำอธิบายทั้ง 3 แบบ แล้วปรับความยาวของผลเฉลี่ยให้เป็น 1"
-            : "u คือเวกเตอร์ของภาพที่วิเคราะห์ ส่วน v คือเวกเตอร์ของภาพอ้างอิงหนึ่งภาพ โมเดลคำนวณคะแนนกับภาพอ้างอิงแต่ละภาพ แล้วใช้คะแนนสูงสุดในแต่ละชนิด"}</p>
+            : "u คือเวกเตอร์ภาพจาก S2 ที่ฝึกเพิ่ม ส่วน v คือน้ำหนักของตัวจำแนกแต่ละชนิด ระบบใช้ S2 รุ่นเดิมแยกตรวจว่าภาพคล้ายหัวชาร์จมากกว่าวัตถุอื่นหรือไม่"}</p>
         </li>
         <li>
           <h3>คำนวณความคล้ายด้วย Cosine Similarity</h3>
@@ -152,7 +156,7 @@ function ScoreCalculation({ result, first, second }: {
           <p>คะแนนอันดับแรกของ <strong>{first.connector}</strong> คือ <span className="mono">{first.score.toFixed(6)}</span> และอันดับสองคือ <strong>{second.connector}</strong> ที่ <span className="mono">{second.score.toFixed(6)}</span></p>
           <code className="decision-equation" dir="ltr">{first.score.toFixed(6)} − {second.score.toFixed(6)} ≈ {margin.toFixed(6)}</code>
           <p>ระบบเทียบคะแนนอันดับแรกกับขั้นต่ำ <span className="mono">{minimum_score.toFixed(3)}</span> และเทียบส่วนต่างกับขั้นต่ำ <span className="mono">{minimum_margin.toFixed(3)}</span> โดยใช้ค่าก่อนปัดเศษ</p>
-          <p><strong>{result.connector ? `ผ่านทั้งสองเกณฑ์ จึงสรุปเป็น ${result.connector}` : "ยังผ่านเกณฑ์ไม่ครบ จึงยังระบุชนิดหัวสายไม่ได้"}</strong></p>
+          <p><strong>{result.connector ? `ผ่านทุกเกณฑ์ จึงสรุปเป็น ${result.connector}` : "ยังผ่านเกณฑ์ไม่ครบ จึงยังระบุชนิดหัวสายไม่ได้"}</strong></p>
         </li>
       </ol>
     </details>

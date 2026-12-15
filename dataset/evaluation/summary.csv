@@ -1,0 +1,13 @@
+model,set,total,correct,wrong,abstain_known,accuracy,macro_precision,macro_recall,macro_f1
+mobileclip2-s2-finetuned,test,29,27,2,0,0.931,0.9515,0.9545,0.9414
+mobileclip2-s2-finetuned,camera,16,15,1,0,0.9375,0.95,0.9375,0.9365
+mobileclip2-s2-finetuned,other,20,17,3,0,0.85,1.0,0.85,0.9189
+mobileclip2-s0,test,29,24,1,4,0.8276,0.9697,0.8561,0.8944
+mobileclip2-s0,camera,16,8,2,6,0.5,0.6667,0.5,0.5714
+mobileclip2-s0,other,20,15,5,0,0.75,1.0,0.75,0.8571
+mobileclip2-s2,test,29,23,2,4,0.7931,0.9545,0.7955,0.8242
+mobileclip2-s2,camera,16,12,1,3,0.75,1.0,0.75,0.8143
+mobileclip2-s2,other,20,14,6,0,0.7,1.0,0.7,0.8235
+openclip-convnext-large-320,test,29,15,2,12,0.5172,0.7727,0.5455,0.6143
+openclip-convnext-large-320,camera,16,5,1,10,0.3125,0.5,0.3125,0.381
+openclip-convnext-large-320,other,20,16,4,0,0.8,1.0,0.8,0.8889

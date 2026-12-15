@@ -1,0 +1,5 @@
+class,support,precision,recall,f1
+USB-C,4,1.0,1.0,1.0
+Lightning,4,1.0,0.75,0.8571428571428571
+Micro-USB (Micro-B),4,1.0,0.25,0.4
+USB-A,4,1.0,1.0,1.0

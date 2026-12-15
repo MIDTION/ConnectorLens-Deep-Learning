@@ -42,10 +42,52 @@ CONNECTOR_PROMPTS = {
         "a USB-A USB Type-A male charging connector with a wide rectangular metal shell",
         ("ปลอกกว้าง", "ทรงสี่เหลี่ยมผืนผ้า", "ปลอกโลหะ"),
     ),
+    "DC Barrel": (
+        "DC Barrel charging cable connector",
+        "a DC barrel power plug with a hollow cylindrical metal tube and round opening",
+        ("ปลอกโลหะทรงกระบอก", "มีรูกลาง", "ปลายกลม"),
+    ),
+    "Mini-USB (Mini-B)": (
+        "Mini-USB (Mini-B) charging cable connector",
+        "a Mini-USB Mini-B cable plug with a thick stepped trapezoidal metal shell",
+        ("ปลอกโลหะหนา", "ขอบหยักสองข้าง", "ทรงคางหมู"),
+    ),
+    "MagSafe 3": (
+        "MagSafe 3 charging cable connector",
+        "an Apple MacBook MagSafe 3 magnetic charging plug with a wide thin metal head and a row of contacts",
+        ("หัวแม่เหล็กแบนกว้าง", "ตัวหัวโลหะ", "หน้าสัมผัสเรียงแถว"),
+    ),
+    "Apple Watch": (
+        "Apple Watch charging cable connector",
+        "an Apple Watch magnetic charger with a round white charging puck attached to a cable",
+        ("แท่นชาร์จกลม", "ผิวหน้าเรียบโค้งเว้า", "ไม่มีขั้วโลหะโผล่"),
+    ),
+    "Xiaomi Smart Band": (
+        "Xiaomi Smart Band charging cable connector",
+        "a Xiaomi Mi Smart Band magnetic charger with two gold pins on a small black oval pad",
+        ("หัวแม่เหล็กขนาดเล็ก", "ทรงรี", "ขั้วสัมผัส 2 จุด"),
+    ),
+    "Garmin": (
+        "Garmin charging cable connector",
+        "a Garmin watch plug-in charging cable with four contacts in a recessed oblong black plug",
+        ("หัวเสียบสำหรับนาฬิกา", "ช่องรีลึก", "ขั้วสัมผัส 4 จุด"),
+    ),
+    "Philips HQ8505": (
+        "Philips HQ8505 charging cable connector",
+        "a Philips HQ8505 electric shaver charging cable with a black twin socket connector",
+        ("หัวชาร์จเครื่องโกนหนวด", "ช่องเสียบคู่", "ขอบโค้งสองด้าน"),
+    ),
 }
 PROMPTS = tuple(phrase for short, description, _ in CONNECTOR_PROMPTS.values() for phrase in (
     f"a close-up photo of a {short}.", f"a product photo of a {short}.", f"a photo of {description}.",
 ))
+OTHER_PROMPTS = (
+    "a photo of food, fruit or a drink", "a photo of a person or an animal",
+    "a photograph of scenery, buildings or a room", "a photo of a computer mouse or keyboard",
+    "a close-up photo of an HDMI video cable plug", "a close-up of a headphone audio jack plug",
+    "a photo of a phone screen", "a photograph of an ordinary household object",
+    "an empty blank background", "a photo of an ethernet RJ45 network plug",
+)
 _load_lock = Lock()
 
 
@@ -109,29 +151,65 @@ def load_encoders():
     tokenizer = Tokenizer.from_file(str(WEIGHTS_DIR / "tokenizer.json"))
     tokenizer.enable_truncation(max_length=77)
     tokenizer.enable_padding(length=77)
-    tokens = np.asarray([item.ids for item in tokenizer.encode_batch(PROMPTS)], dtype=np.int64)
+    tokens = np.asarray([item.ids for item in tokenizer.encode_batch(PROMPTS + OTHER_PROMPTS)], dtype=np.int64)
     # Dynamic INT8 quantization uses batch-dependent ranges. Encode prompts
     # individually so adding a prompt does not alter existing text vectors.
     features = np.concatenate([text.run(None, {"input_ids": row[None]})[0] for row in tokens])
-    prototypes, prompt_vectors = prompt_prototypes(features)
-    return vision, prototypes, prompt_vectors
+    prototypes, prompt_vectors = prompt_prototypes(features[:len(PROMPTS)])
+    return vision, prototypes, prompt_vectors, unit_vectors(features[len(PROMPTS):])
 
 
-def classify(image):
+TIPS_PATH = Path(__file__).with_name("tips-s0.npz")
+
+
+def encode_image(image):
     import numpy as np
 
     with _load_lock:
-        vision, prototypes, prompt_vectors = load_encoders()
+        vision = load_encoders()[0]
     # MobileCLIP2-S0 uses RGB values in [0, 1] without channel-wise normalization.
     pixels = (np.asarray(image, dtype=np.float32) / 255).transpose(2, 0, 1)[None]
-    vector = unit_vectors(vision.run(None, {"pixel_values": pixels})[0])[0]
-    return prompt_result(vector, prototypes, prompt_vectors)
+    return unit_vectors(vision.run(None, {"pixel_values": pixels})[0])[0]
 
 
-def prompt_result(vector, prototypes, prompt_vectors):
-    class_scores = prototypes @ vector
+@lru_cache(maxsize=1)
+def trained_weights():
+    import numpy as np
+
+    if not TIPS_PATH.exists():
+        return None
+    with np.load(TIPS_PATH, allow_pickle=False) as data:
+        if data["names"].tolist() != list(CONNECTOR_PROMPTS):
+            raise ValueError("Retrain tips-s0.npz for the current connector list")
+        return data["weights"], float(data["ratio"])
+
+
+def classify(image):
+    vector = encode_image(image)
+    _, prototypes, prompt_vectors, others = load_encoders()
+    trained = trained_weights()
+    weights, ratio = trained if trained is not None else (prototypes, 0.)
+    result = prompt_result(vector, weights, prompt_vectors, others)
+    result["decision"]["image_weight"] = ratio
+    return result
+
+
+def ranked_result(class_scores, vector, prompt_vectors, others):
     scores = dict(zip(CONNECTOR_PROMPTS, map(float, class_scores), strict=True))
     result = similarity_result(scores, 0.20, 0.008)
+    # Compare text with text, before any contribution from training photos.
+    text_best = float((unit_vectors(prompt_vectors.mean(axis=1)) @ vector).max())
+    other_best = float((others @ vector).max())
+    result["decision"].update(text_score=text_best, other_score=other_best)
+    if other_best >= text_best:
+        result["connector"] = None
+        result["rejection"] = "unknown"
+    return result
+
+
+def prompt_result(vector, prototypes, prompt_vectors, others):
+    class_scores = prototypes @ vector
+    result = ranked_result(class_scores, vector, prompt_vectors, others)
 
     best_index = int(class_scores.argmax())
     best_connector = result["similarities"][0]["connector"]

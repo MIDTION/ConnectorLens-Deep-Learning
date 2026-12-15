@@ -12,12 +12,11 @@ from .connectors import ATTRIBUTE_LABELS, MODEL_NAMES, PRESENT_THRESHOLD, ModelI
 from .images import prepare_image
 from .models import model_path, predict
 from .openclip_models import CHECKPOINTS, OpenClipModel
-from .similarity import SIMILARITY_MODELS, SimilarityModel, classify, references_available
 
 app = FastAPI(title="ConnectorLens API")
 logger = logging.getLogger(__name__)
 MAX_BYTES = 8 * 1024 * 1024
-AnalysisModel = Literal["mobileclip2-s0"] | OpenClipModel | SimilarityModel | ModelId
+AnalysisModel = Literal["mobileclip2-s0"] | OpenClipModel | Literal[ModelId.SIMPLE_CNN]
 
 
 @app.get("/logs")
@@ -30,16 +29,12 @@ def list_analysis_logs(before: int | None = Query(default=None, ge=1, le=2**64 -
 
 @app.get("/models")
 def list_models():
-    ready = references_available()
     return [{"id": mobileclip.MODEL_ID, "name": mobileclip.MODEL_NAME, "ready": mobileclip.available()}] + [
         {"id": model_id.value, "name": checkpoint.name, "ready": openclip_models.available(model_id)}
         for model_id, checkpoint in CHECKPOINTS.items()
     ] + [
-        {"id": model_id.value, "name": name, "ready": ready}
-        for model_id, name in SIMILARITY_MODELS.items()
-    ] + [
         {"id": model_id.value, "name": name, "ready": model_path(model_id).is_file()}
-        for model_id, name in MODEL_NAMES.items()
+        for model_id, name in MODEL_NAMES.items() if model_id == ModelId.SIMPLE_CNN
     ]
 
 
@@ -85,10 +80,10 @@ def analyze_image(model: AnalysisModel, image: UploadFile, crop: str | None, rot
             raise HTTPException(422, "กรอบเลือกหัวเสียบไม่ถูกต้อง กรุณาเลือกใหม่") from None
     try:
         if model == mobileclip.MODEL_ID:
-            prepared_image = prepare_image(image.file, region, rotation, size=mobileclip.IMAGE_SIZE, corner_padding=True)
+            prepared_image = prepare_image(image.file, region, rotation, size=mobileclip.IMAGE_SIZE, corner_padding=True, auto_crop=True)
         elif isinstance(model, OpenClipModel):
             size = CHECKPOINTS[model].size
-            prepared_image = prepare_image(image.file, region, rotation, size=(size, size), corner_padding=True)
+            prepared_image = prepare_image(image.file, region, rotation, size=(size, size), corner_padding=True, auto_crop=True)
         else:
             prepared_image = prepare_image(image.file, region, rotation)
     except (Image.DecompressionBombError, OSError, ValueError):
@@ -98,7 +93,7 @@ def analyze_image(model: AnalysisModel, image: UploadFile, crop: str | None, rot
         if not mobileclip.available():
             raise HTTPException(503, "ยังติดตั้ง MobileCLIP2-S0 ไม่ครบ กรุณาติดตั้งตาม README หรือเลือกโมเดลอื่น")
         try:
-            return {"model_id": model, "attributes": [], **mobileclip.classify(prepared_image)}
+            return {"model_id": model, "attributes": [], "auto_crop": prepared_image.info.get("auto_crop"), **mobileclip.classify(prepared_image)}
         except Exception:
             logger.exception("Inference failed for %s", model)
             raise HTTPException(503, "MobileCLIP2-S0 ยังประมวลผลไม่ได้ กรุณาตรวจสอบไฟล์โมเดล") from None
@@ -108,17 +103,10 @@ def analyze_image(model: AnalysisModel, image: UploadFile, crop: str | None, rot
         if not openclip_models.available(model):
             raise HTTPException(503, f"ยังติดตั้ง {name} ไม่ครบ กรุณาติดตั้งตาม README หรือเลือกโมเดลอื่น")
         try:
-            return {"model_id": model.value, "attributes": [], **openclip_models.classify(model, prepared_image)}
+            return {"model_id": model.value, "attributes": [], "auto_crop": prepared_image.info.get("auto_crop"), **openclip_models.classify(model, prepared_image)}
         except Exception:
             logger.exception("Inference failed for %s", model.value)
             raise HTTPException(503, f"{name} ยังประมวลผลไม่ได้ กรุณาตรวจสอบไฟล์โมเดล") from None
-
-    if isinstance(model, SimilarityModel):
-        try:
-            return {"model_id": model.value, "attributes": [], **classify(model, prepared_image)}
-        except Exception:
-            logger.exception("Inference failed for %s", model.value)
-            raise HTTPException(503, "โมเดลยังประมวลผลไม่ได้ กรุณาตรวจสอบน้ำหนัก ImageNet และชุดภาพอ้างอิง") from None
 
     path = model_path(model)
     if not path.is_file():

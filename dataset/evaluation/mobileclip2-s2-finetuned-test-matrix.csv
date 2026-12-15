@@ -1,0 +1,13 @@
+actual/predicted,USB-C,Lightning,Micro-USB (Micro-B),USB-A,DC Barrel,Mini-USB (Mini-B),MagSafe 3,Apple Watch,Xiaomi Smart Band,Garmin,Philips HQ8505,Unknown
+USB-C,4,0,0,0,0,0,0,0,0,0,0,0
+Lightning,0,3,0,0,0,0,0,0,0,0,0,0
+Micro-USB (Micro-B),1,0,2,0,0,0,0,0,0,0,1,0
+USB-A,0,0,0,4,0,0,0,0,0,0,0,0
+DC Barrel,0,0,0,0,2,0,0,0,0,0,0,0
+Mini-USB (Mini-B),0,0,0,0,0,2,0,0,0,0,0,0
+MagSafe 3,0,0,0,0,0,0,2,0,0,0,0,0
+Apple Watch,0,0,0,0,0,0,0,2,0,0,0,0
+Xiaomi Smart Band,0,0,0,0,0,0,0,0,2,0,0,0
+Garmin,0,0,0,0,0,0,0,0,0,2,0,0
+Philips HQ8505,0,0,0,0,0,0,0,0,0,0,2,0
+Unknown,0,0,0,0,0,0,0,0,0,0,0,0

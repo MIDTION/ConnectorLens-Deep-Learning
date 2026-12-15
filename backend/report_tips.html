@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConnectorLens · ผลทดสอบ</title>
+<style>
+body{max-width:1100px;margin:auto;padding:24px;color:#f6f6f6;background:#191c20;font:16px/1.6 system-ui,sans-serif}
+h1,h2{line-height:1.3}h1{font-size:clamp(24px,4vw,38px)}h2{margin-top:36px}
+p{color:#c2ccd4}select,button{color:inherit;font:inherit;padding:7px 10px;background:#343b42;border:1px solid #707881;border-radius:6px;max-width:100%}
+section{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{white-space:nowrap;padding:8px;text-align:center;border:1px solid #43474e}
+th{background:#262b31;font-weight:500}th:first-child{position:sticky;left:0;text-align:left}
+strong,a{color:#ffbf67}.ok{background:#195746}.bad{background:#773a32}.skip{background:#6d5125}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px;margin-top:18px}
+img{object-fit:contain;width:100%;height:155px;background:#101216}article{padding:10px;background:#272c32}article p{margin:4px}
+</style>
+<strong>ConnectorLens</strong><h1>ผลจำแนกหัวชาร์จ 11 ชนิด</h1>
+<label>ชุดข้อมูล <select id="group"><option value="test">ชุดทดสอบ 11 ชนิด</option><option value="camera">ภาพกล้อง 4 ชนิด</option><option value="other">วัตถุอื่น</option></select></label>
+<p id="note"></p><section id="scores"></section>
+<h2>ตารางสับสน (Confusion matrix)</h2>
+<label>โมเดล <select id="model"></select></label>
+<p>แถวคือชนิดจริง คอลัมน์คือผลทำนาย ตัวเลขคือจำนวนภาพ ช่อง Unknown คือระบบไม่สรุปชนิด</p>
+<section id="matrix"></section>
+<h2>ตรวจภาพรายตัวอย่าง</h2>
+<label>แสดง <select id="filter"><option value="miss">ภาพที่ผิดหรือไม่ตอบ</option><option value="all">ทุกภาพ</option></select></label>
+<div id="gallery"></div>
+<script>
+const [summary,outputs]=/*RESULTS*/;
+const el=id=>document.getElementById(id)
+const names=Object.keys(outputs)
+for(const id of names) el('model').add(new Option(id,id))
+const pct=x=>(Number(x)*100).toFixed(1)+'%'
+function table(id,head,rows,color=()=> ''){
+ const t=document.createElement('table')
+ ;[head,...rows].forEach((values,i)=>{
+  const tr=t.insertRow()
+  values.forEach((v,j)=>{
+   const c=document.createElement(i&&j?'td':'th')
+   c.textContent=v
+   if(i&&j)c.className=color(i-1,j-1,v)
+   tr.append(c)
+  })
+ })
+ el(id).replaceChildren(t)
+}
+function render(){
+ const g=el('group').value, other=g==='other'
+ el('note').textContent=other?'วัตถุอื่น 20 ภาพนับว่าถูกเมื่อระบบปฏิเสธภาพ ชุดนี้วัดอัตราปฏิเสธเท่านั้น':'ภาพที่ไม่ตอบนับรวมในตัวหารของ Accuracy ส่วน Precision, Recall และ F1 แสดงค่าเฉลี่ยรายคลาส ชุดภาพกล้องมีทั้งมือถือและกล้องชนิดอื่น'
+ const metrics=other?[]:['Precision','Recall','F1']
+ table('scores',['โมเดล','ถูก / รวม','ผิด','ไม่ตอบในคลาส',other?'ปฏิเสธถูก':'Accuracy',...metrics],
+ summary.filter(r=>r.set===g).map(r=>[r.model,r.correct+' / '+r.total,r.wrong,r.abstain_known,pct(r.accuracy),...(other?[]:[r.macro_precision,r.macro_recall,r.macro_f1].map(pct))]))
+ const rows=outputs[el('model').value].filter(r=>r.set===g)
+ const labels=[...new Set(rows.map(r=>r.actual))]
+ const cols=[...new Set([...labels,...rows.map(r=>r.prediction),'Unknown'])]
+ table('matrix',['จริง / ทำนาย',...cols],labels.map(a=>[a,...cols.map(b=>rows.filter(r=>r.actual===a&&r.prediction===b).length)]),
+ (i,j,v)=>!v?'':labels[i]===cols[j]?'ok':cols[j]==='Unknown'?'skip':'bad')
+ const gallery=el('gallery')
+ gallery.replaceChildren()
+ for(const r of rows){
+  if(el('filter').value==='miss'&&r.actual===r.prediction)continue
+  const item=document.createElement('article'),link=document.createElement('a'),im=new Image()
+  link.href=im.src='../'+r.image
+  im.alt=r.actual
+  link.append(im)
+  item.append(link)
+  for(const line of ['จริง · '+r.actual,'ผล · '+r.prediction,r.rejection==='unknown'?'คล้ายวัตถุอื่น':r.rejection?'คะแนนไม่ผ่านเกณฑ์':'',r.cropped==='True'?'ตัดขอบอัตโนมัติ':'']){
+   if(line){const p=document.createElement('p');p.textContent=line;item.append(p)}
+  }
+  gallery.append(item)
+ }
+ if(!gallery.children.length)gallery.textContent='ไม่มีภาพตามตัวกรองนี้'
+}
+document.addEventListener('change',render)
+render()
+</script></html>

@@ -1,0 +1,66 @@
+set,image,actual,prediction,rejection,cropped,seconds
+test,images/usb-c-viinamaki.jpg,USB-C,USB-C,,True,17.824
+test,images/lightning-ryse93.jpg,Lightning,Lightning,,False,1.335
+test,images/micro-usb-mexxin.jpg,Micro-USB (Micro-B),Micro-USB (Micro-B),,False,1.274
+test,images/usb-a-frank.jpg,USB-A,Unknown,threshold,False,1.382
+test,commons-candidates/07-type-c-hibiskus.jpg,USB-C,USB-C,,False,1.284
+test,commons-candidates/08-type-c-hibiskus.jpg,USB-C,Unknown,threshold,False,1.285
+test,commons-candidates/13-usb-c-type-c.jpg,USB-C,USB-C,,False,1.32
+test,commons-candidates/24-lightning-connector-flickr.jpg,Lightning,Lightning,,False,1.341
+test,commons-candidates/25-pink-lightning.jpg,Lightning,Lightning,,True,1.269
+test,commons-candidates/31-nokia-5130.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.28
+test,commons-candidates/32-micro-ukrainian-series.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.443
+test,commons-candidates/33-micro-ukrainian-series.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.524
+test,commons-candidates/37-usb-a-d-kuru.jpg,USB-A,Unknown,threshold,False,1.334
+test,commons-candidates/38-usb-a-d-kuru.jpg,USB-A,Unknown,threshold,False,1.33
+test,commons-candidates/39-usb-male-aka.jpg,USB-A,Unknown,threshold,False,1.254
+test,charging-tips/dc-barrel-test.jpg,DC Barrel,DC Barrel,,True,1.358
+test,charging-tips/mini-b-test.jpg,Mini-USB (Mini-B),Unknown,threshold,False,1.331
+test,charging-tips/magsafe-3-test.jpg,MagSafe 3,MagSafe 3,,False,1.352
+test,charging-tips/apple-watch-test.jpg,Apple Watch,Apple Watch,,False,1.4
+test,charging-tips/mi-band-test.jpg,Xiaomi Smart Band,Unknown,threshold,True,1.403
+test,charging-tips/garmin-test.jpg,Garmin,Garmin,,False,1.39
+test,charging-tips/hq8505-test.jpg,Philips HQ8505,Philips HQ8505,,False,1.508
+test,charging-tips/dc-barrel-02.jpg,DC Barrel,DC Barrel,,False,1.423
+test,charging-tips/mini-b-12.jpg,Mini-USB (Mini-B),Mini-USB (Mini-B),,False,1.442
+test,charging-tips/magsafe-3-09.jpg,MagSafe 3,Unknown,threshold,False,1.329
+test,charging-tips/apple-watch-06.jpg,Apple Watch,Apple Watch,,False,1.349
+test,charging-tips/mi-band-00.jpg,Xiaomi Smart Band,Unknown,threshold,False,1.356
+test,charging-tips/garmin-00.jpg,Garmin,Philips HQ8505,,False,1.381
+test,charging-tips/hq8505-07.jpg,Philips HQ8505,Xiaomi Smart Band,,False,1.278
+camera,phone-benchmark/01-c.jpg,USB-C,Unknown,threshold,False,1.302
+camera,phone-benchmark/02-c.jpg,USB-C,USB-C,,False,1.272
+camera,phone-benchmark/03-c.jpg,USB-C,USB-C,,False,1.329
+camera,phone-benchmark/04-c.jpg,USB-C,MagSafe 3,,False,1.324
+camera,phone-benchmark/05-l.jpg,Lightning,Lightning,,False,1.202
+camera,phone-benchmark/06-l.jpg,Lightning,Unknown,unknown,False,1.311
+camera,phone-benchmark/07-l.jpg,Lightning,Lightning,,True,1.187
+camera,phone-benchmark/08-l.jpg,Lightning,Lightning,,False,1.242
+camera,phone-benchmark/09-m.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.533
+camera,phone-benchmark/10-m.jpg,Micro-USB (Micro-B),Unknown,threshold,True,1.396
+camera,phone-benchmark/11-m.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.437
+camera,phone-benchmark/12-m.jpg,Micro-USB (Micro-B),Unknown,threshold,False,1.5
+camera,phone-benchmark/13-a.jpg,USB-A,Unknown,threshold,False,1.404
+camera,phone-benchmark/14-a.jpg,USB-A,Unknown,threshold,False,1.492
+camera,phone-benchmark/15-a.jpg,USB-A,Unknown,threshold,False,1.691
+camera,phone-benchmark/16-a.jpg,USB-A,Unknown,threshold,True,1.547
+other,commons-open/192716634.jpg,Unknown,Unknown,unknown,False,1.832
+other,commons-open/144502705.jpg,Unknown,Unknown,unknown,False,1.488
+other,commons-open/197220366.jpg,Unknown,Unknown,unknown,False,1.431
+other,commons-open/173039571.jpg,Unknown,Unknown,unknown,True,1.461
+other,commons-open/5403665.jpg,Unknown,Unknown,unknown,False,1.493
+other,commons-open/154056665.jpg,Unknown,Unknown,unknown,False,1.459
+other,commons-open/10428533.jpg,Unknown,Unknown,unknown,False,1.436
+other,commons-open/142288153.jpg,Unknown,Unknown,unknown,False,1.471
+other,commons-open/156102819.jpg,Unknown,Unknown,unknown,False,1.396
+other,commons-open/197150777.jpg,Unknown,Unknown,unknown,False,1.448
+other,commons-open/63372676.jpg,Unknown,Unknown,unknown,False,1.431
+other,commons-open/8760134.jpg,Unknown,Unknown,unknown,False,1.28
+other,commons-open/30490274.jpg,Unknown,Unknown,threshold,True,1.52
+other,commons-open/23315273.jpg,Unknown,DC Barrel,,True,1.361
+other,commons-open/89909691.jpg,Unknown,MagSafe 3,,False,1.394
+other,commons-open/164226819.jpg,Unknown,Unknown,threshold,True,1.553
+other,commons-open/55449094.jpg,Unknown,DC Barrel,,True,1.438
+other,commons-open/28265903.jpg,Unknown,DC Barrel,,False,1.454
+other,commons-open/39439858.jpg,Unknown,Unknown,threshold,False,1.598
+other,commons-open/66801022.jpg,Unknown,Unknown,threshold,True,1.383

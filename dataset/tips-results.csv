@@ -1,0 +1,30 @@
+image,actual,zero_shot,selected
+images/usb-c-viinamaki.jpg,USB-C,USB-C,USB-C
+images/lightning-ryse93.jpg,Lightning,,Lightning
+images/micro-usb-mexxin.jpg,Micro-USB (Micro-B),Micro-USB (Micro-B),Micro-USB (Micro-B)
+images/usb-a-frank.jpg,USB-A,USB-A,USB-A
+commons-candidates/07-type-c-hibiskus.jpg,USB-C,USB-C,USB-C
+commons-candidates/08-type-c-hibiskus.jpg,USB-C,,USB-C
+commons-candidates/13-usb-c-type-c.jpg,USB-C,,
+commons-candidates/24-lightning-connector-flickr.jpg,Lightning,Lightning,Lightning
+commons-candidates/25-pink-lightning.jpg,Lightning,,
+commons-candidates/31-nokia-5130.jpg,Micro-USB (Micro-B),,Micro-USB (Micro-B)
+commons-candidates/32-micro-ukrainian-series.jpg,Micro-USB (Micro-B),,Micro-USB (Micro-B)
+commons-candidates/33-micro-ukrainian-series.jpg,Micro-USB (Micro-B),,Philips HQ8505
+commons-candidates/37-usb-a-d-kuru.jpg,USB-A,USB-A,USB-A
+commons-candidates/38-usb-a-d-kuru.jpg,USB-A,,USB-A
+commons-candidates/39-usb-male-aka.jpg,USB-A,,
+charging-tips/dc-barrel-test.jpg,DC Barrel,DC Barrel,DC Barrel
+charging-tips/mini-b-test.jpg,Mini-USB (Mini-B),Mini-USB (Mini-B),Mini-USB (Mini-B)
+charging-tips/magsafe-3-test.jpg,MagSafe 3,MagSafe 3,MagSafe 3
+charging-tips/apple-watch-test.jpg,Apple Watch,Apple Watch,Apple Watch
+charging-tips/mi-band-test.jpg,Xiaomi Smart Band,Xiaomi Smart Band,Xiaomi Smart Band
+charging-tips/garmin-test.jpg,Garmin,,Garmin
+charging-tips/hq8505-test.jpg,Philips HQ8505,,Philips HQ8505
+charging-tips/dc-barrel-02.jpg,DC Barrel,DC Barrel,DC Barrel
+charging-tips/mini-b-12.jpg,Mini-USB (Mini-B),,Mini-USB (Mini-B)
+charging-tips/magsafe-3-09.jpg,MagSafe 3,,MagSafe 3
+charging-tips/apple-watch-06.jpg,Apple Watch,Apple Watch,Apple Watch
+charging-tips/mi-band-00.jpg,Xiaomi Smart Band,Xiaomi Smart Band,Xiaomi Smart Band
+charging-tips/garmin-00.jpg,Garmin,,
+charging-tips/hq8505-07.jpg,Philips HQ8505,DC Barrel,Philips HQ8505

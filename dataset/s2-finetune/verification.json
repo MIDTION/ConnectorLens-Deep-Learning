@@ -1,0 +1,16 @@
+{
+  "original_top1": {
+    "loss": 0.591553270816803,
+    "accuracy": 0.8620689511299133,
+    "correct": 25,
+    "total": 29
+  },
+  "tuned_top1": {
+    "loss": 0.20044320821762085,
+    "accuracy": 0.931034505367279,
+    "correct": 27,
+    "total": 29
+  },
+  "corrected": 3,
+  "regressed": 1
+}

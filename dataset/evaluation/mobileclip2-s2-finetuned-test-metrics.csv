@@ -1,0 +1,12 @@
+class,support,precision,recall,f1
+USB-C,4,0.8,1.0,0.8888888888888888
+Lightning,3,1.0,1.0,1.0
+Micro-USB (Micro-B),4,1.0,0.5,0.6666666666666666
+USB-A,4,1.0,1.0,1.0
+DC Barrel,2,1.0,1.0,1.0
+Mini-USB (Mini-B),2,1.0,1.0,1.0
+MagSafe 3,2,1.0,1.0,1.0
+Apple Watch,2,1.0,1.0,1.0
+Xiaomi Smart Band,2,1.0,1.0,1.0
+Garmin,2,1.0,1.0,1.0
+Philips HQ8505,2,0.6666666666666666,1.0,0.8

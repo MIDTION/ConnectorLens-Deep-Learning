@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 const manifest = JSON.parse(await readFile(new URL("manifest.json", import.meta.url), "utf8"));
 const api = new URL(process.argv[2] ?? "http://localhost:3000");
 const models = process.argv.length > 3 ? process.argv.slice(3)
-  : ["mobileclip2-s0", "mobilenet-v3-small-imagenet", "efficientnet-b0-imagenet"];
+  : ["mobileclip2-s0", "mobileclip2-s2", "openclip-convnext-large-320", "mobileclip2-s2-finetuned"];
 const rows = [];
 
 async function analyze(filename, image, model) {
@@ -15,7 +15,7 @@ async function analyze(filename, image, model) {
     method: "POST", body: form, signal: AbortSignal.timeout(90_000),
   });
   const result = await reply.json();
-  if (!reply.ok || result.model_id !== model || result.similarities?.length !== 4
+  if (!reply.ok || result.model_id !== model || result.similarities?.length !== 11
       || !(result.connector === null || typeof result.connector === "string")) {
     throw new Error(`${filename}, ${model}: HTTP ${reply.status} ${JSON.stringify(result)}`);
   }

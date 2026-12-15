@@ -1,0 +1,42 @@
+{
+  "seed": 2026,
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "best_epoch": 30,
+  "epochs": 30,
+  "validation_before": {
+    "loss": 0.4633089601993561,
+    "accuracy": 0.9583333134651184,
+    "correct": 23,
+    "total": 24
+  },
+  "validation_after": {
+    "loss": 0.014888671226799488,
+    "accuracy": 1.0,
+    "correct": 24,
+    "total": 24
+  },
+  "trainable": 885584,
+  "frozen": 34935280,
+  "test": {
+    "loss": 0.20044320821762085,
+    "accuracy": 0.931034505367279,
+    "correct": 27,
+    "total": 29
+  },
+  "max_weight_changes": {
+    "final_conv.se.fc1.weight": 0.004802746698260307,
+    "final_conv.se.fc1.bias": 0.002081695944070816,
+    "final_conv.se.fc2.weight": 0.007682807743549347,
+    "final_conv.se.fc2.bias": 0.0019224584102630615,
+    "final_conv.conv_kxk.0.conv.weight": 0.0020844265818595886,
+    "final_conv.conv_kxk.0.bn.weight": 0.0021408796310424805,
+    "final_conv.conv_kxk.0.bn.bias": 0.0019606202840805054,
+    "final_conv.conv_scale.conv.weight": 0.0020707808434963226,
+    "final_conv.conv_scale.bn.weight": 0.001956343650817871,
+    "final_conv.conv_scale.bn.bias": 0.0019606202840805054,
+    "projection.fc.weight": 0.003251049667596817,
+    "projection.fc.bias": 0.002397162141278386,
+    "classifier.weight": 0.02011580765247345
+  }
+}
